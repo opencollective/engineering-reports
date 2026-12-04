@@ -1,0 +1,799 @@
+{
+  "draft": false,
+  "period": {
+    "label": "November 2026",
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "generatedOn": "2026-12-01",
+  "scope": {
+    "inProgress": true,
+    "offBoard": true,
+    "repos": [
+      "opencollective/opencollective-api",
+      "opencollective/opencollective-frontend",
+      "opencollective/opencollective-pdf",
+      "opencollective/opencollective-rest",
+      "opencollective/opencollective-images",
+      "opencollective/opencollective-taxes"
+    ]
+  },
+  "summary": [
+    "**Payments**: over 50 fixes to **PayPal**, **Stripe** and **Wise**, so refunds, disputes, chargebacks and payouts are recorded correctly.",
+    "We ran a **bug hunt** to find and fix about 70 bugs in **contributions**, **expenses** and the **ledger**.",
+    "Faster **dashboard for large hosts**: contributions, transactions and people searches no longer time out.",
+    "Hosts get better tools for their **hosted accounts**: private **notes**, a **missing information** filter and charts that follow the period filter.",
+    "New **automated tests**, **4x faster**, cover the main user journeys on every change and fully replace the old test suite.",
+    "We're progressively deploying a new **API protection** system that measures what each request really costs, to keep the platform responsive under heavy use.",
+    "We fixed **18 more bugs** and made **6 smaller improvements** across hosting, accounts, contributions, expenses and payouts, tax forms and receipts, the dashboard and the API.",
+    "**Security**: we triaged **149 reports** and deployed **23 fixes**."
+  ],
+  "metrics": {
+    "previousLabel": "October 2026",
+    "prsMerged": {
+      "byRepo": [
+        {
+          "repo": "opencollective/opencollective-api",
+          "value": 251,
+          "previous": 82
+        },
+        {
+          "repo": "opencollective/opencollective-frontend",
+          "value": 95,
+          "previous": 62
+        },
+        {
+          "repo": "opencollective/opencollective-pdf",
+          "value": 16,
+          "previous": 11
+        },
+        {
+          "repo": "opencollective/opencollective-rest",
+          "value": 8,
+          "previous": 13
+        },
+        {
+          "repo": "opencollective/opencollective-images",
+          "value": 5,
+          "previous": 10
+        }
+      ]
+    },
+    "issues": {
+      "repo": "opencollective/opencollective",
+      "closed": {
+        "value": 99,
+        "previous": 156,
+        "completed": 92,
+        "notPlanned": 7
+      },
+      "opened": {
+        "value": 143,
+        "previous": 115
+      },
+      "note": "Many issues opened this month were filed by our automated **bug hunt**, or record work that had already shipped."
+    }
+  },
+  "shipped": [
+    {
+      "title": "PayPal, Stripe and Wise fixes",
+      "url": "https://github.com/opencollective/opencollective/issues/9216",
+      "area": "Payment processors",
+      "summary": "Refunds, disputes, chargebacks and payouts are now **recorded correctly** across all three **payment processors**.",
+      "points": [
+        "PayPal: refunds, chargebacks and fees synced to the ledger; cancelled or paused contributions stay that way",
+        "PayPal: payees connect their account through a new flow, and payout errors show in the expense thread",
+        "Stripe: disputes, fraud reviews and ACH bank verification handled correctly; virtual card limits fixed",
+        "Wise: expired quotes, rejected transfers, refunds and cancelled transfers handled correctly"
+      ],
+      "start": "2026-09-22",
+      "end": "2026-11-30",
+      "subIssues": {
+        "done": 3,
+        "total": 3
+      },
+      "prs": 54,
+      "people": [
+        "Betree",
+        "kewitz",
+        "znarf"
+      ]
+    },
+    {
+      "title": "Bug hunt fixes: contributions, expenses, ledger and accounts",
+      "url": "https://github.com/opencollective/opencollective/issues/9217",
+      "area": "Bug fixes",
+      "summary": "About **70 bugs** found by an automated **bug hunt** and fixed directly, each with a test.",
+      "points": [
+        "Contributions: no double charges after reactivation or bulk cancellation; tier changes apply once paid",
+        "Expenses: correct amounts in other currencies, attached files kept on failed edits, right totals in emails",
+        "Ledger: refunds with taxes or fees, currency conversions and host stats are correct",
+        "Accounts: teams can no longer end up without an admin; sign-up codes can be resent to guests",
+        "Exports keep every dashboard filter; tax form expiry and W-8BEN exports fixed"
+      ],
+      "start": "2026-10-12",
+      "end": "2026-11-30",
+      "subIssues": {
+        "done": 4,
+        "total": 4
+      },
+      "prs": 69,
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Progressive migration to independent, reproducible Playwright E2E tests",
+      "url": "https://github.com/opencollective/opencollective/issues/8948",
+      "area": "Testing & CI",
+      "summary": "The **end-to-end tests** run **4x faster** on a new, reliable setup that anyone can run locally; the old suite is **removed**.",
+      "points": [
+        "Sign-in, contributions (including live Stripe), hosting, collectives and public pages migrated",
+        "One command runs the tests on a developer machine, including macOS",
+        "API changes are tested against the frontend journeys"
+      ],
+      "start": "2026-10-12",
+      "end": "2026-11-30",
+      "subIssues": {
+        "done": 15,
+        "total": 15
+      },
+      "prs": 28,
+      "people": [
+        "Betree",
+        "znarf"
+      ]
+    },
+    {
+      "title": "Hosted accounts and community tools for hosts",
+      "url": "https://github.com/opencollective/opencollective/issues/9218",
+      "area": "Improvements",
+      "summary": "Hosts can keep **private notes** on hosted accounts and find contributors with **missing information**.",
+      "points": [
+        "Fiscal host notes on accounts",
+        "Missing information and yearly amount filters on the People page",
+        "Period filter applies to all hosted account charts",
+        "Search by public ID in host applications",
+        "Hosted child accounts and social links shown in the dashboard"
+      ],
+      "start": "2026-11-06",
+      "end": "2026-11-26",
+      "prs": 10,
+      "people": [
+        "kewitz"
+      ]
+    },
+    {
+      "title": "Open Source Collective application improvements",
+      "url": "https://github.com/opencollective/opencollective/issues/9219",
+      "area": "Improvements",
+      "summary": "A clearer **application form** for the Open Source Collective host, with the **terms** disclosed up front.",
+      "points": [
+        "Repository details merged into one step, legal entity moved later",
+        "Host terms and private data access disclosed before applying",
+        "Collectives with a host are asked to leave it before applying to a new one",
+        "Hosts can record custom data when they process an application"
+      ],
+      "start": "2026-11-12",
+      "end": "2026-11-27",
+      "prs": 5,
+      "people": [
+        "kewitz"
+      ]
+    }
+  ],
+  "inProgress": [
+    {
+      "title": "Replace GraphQL Armor with a custom, more advanced query protection system",
+      "url": "https://github.com/opencollective/opencollective/issues/9079",
+      "area": "Security",
+      "summary": "A new **API protection** system that counts what each request really costs, running in **log-only mode** for now.",
+      "points": [
+        "Cost analysis that accounts for page sizes and expensive fields",
+        "Own limits on query depth, size and aliases",
+        "CI check of the cost of every frontend query"
+      ],
+      "upNext": "Enforce the new limits and retire the old protection",
+      "start": "2026-11-26",
+      "subIssues": {
+        "done": 8,
+        "total": 10
+      },
+      "prs": 10,
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "GraphQL v1 removed, API consolidated on v2",
+      "url": "https://github.com/opencollective/opencollective/issues/8989",
+      "area": "Technical debt",
+      "summary": "Moving every page, embed and service off the **old API**, so only one API needs maintaining.",
+      "points": [
+        "Email change, public messages, sign-up, payment method update and webhooks moved to the new API",
+        "Member banners, embeds and contributor images moved; the old members widget removed",
+        "Unused old operations removed"
+      ],
+      "upNext": "Contribute page, tier page and remaining REST endpoints",
+      "start": "2025-12-03",
+      "subIssues": {
+        "done": 10,
+        "total": 22
+      },
+      "prs": 25,
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Legacy JavaScript migrated to TypeScript",
+      "url": "https://github.com/opencollective/opencollective/issues/8988",
+      "area": "Technical debt",
+      "summary": "Almost all of the **frontend** and **API** code is now type-checked, which catches mistakes before they ship.",
+      "points": [
+        "About 700 frontend and API files converted",
+        "Stricter checks enabled in the PDF, REST and images services"
+      ],
+      "upNext": "Stricter checks across the API and frontend",
+      "subIssues": {
+        "done": 15,
+        "total": 16
+      },
+      "prs": 18,
+      "people": [
+        "kewitz"
+      ]
+    },
+    {
+      "title": "Expense flow fixes and improvements",
+      "url": "https://github.com/opencollective/opencollective/issues/9001",
+      "area": "Bug fixes",
+      "summary": "Expense threads now show **tax form and payout method changes**, and the expense form is easier to use on mobile.",
+      "points": [
+        "Faster payout method editing",
+        "Submit buttons no longer hidden under mobile browser toolbars",
+        "Deleting an expense is recorded in its activity"
+      ],
+      "start": "2026-09-09",
+      "subIssues": {
+        "done": 9,
+        "total": 15
+      },
+      "prs": 9,
+      "people": [
+        "Betree"
+      ],
+      "images": [
+        {
+          "src": "images/expense-thread-changes.png",
+          "alt": "Expense thread showing tax form status changes and a replaced payout method with the changed bank details",
+          "caption": "Tax form and payout method changes in an expense thread"
+        }
+      ]
+    },
+    {
+      "title": "FX rates stopped being recorded for 57 currencies from March to November 2026",
+      "url": "https://github.com/opencollective/opencollective/issues/9090",
+      "area": "Bug fixes",
+      "summary": "**Exchange rates** are recorded again for every currency, and one failing currency no longer stops the others.",
+      "points": [
+        "Failed scheduled jobs are now listed in a daily check"
+      ],
+      "upNext": "Backfill the missing rates and rerun affected reports",
+      "start": "2026-11-10",
+      "prs": 4,
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Custom profile page experiment for the PHP Foundation",
+      "url": "https://github.com/opencollective/opencollective/issues/9223",
+      "area": "Improvements",
+      "summary": "The **PHP Foundation** page on Open Collective is now served by a **custom profile page**, as an experiment.",
+      "points": [
+        "Live at /phpfoundation and /phpfoundation/contributors",
+        "The rest of the site keeps the standard pages"
+      ],
+      "start": "2026-11-03",
+      "prs": 4,
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Connect services to Sentry",
+      "url": "https://github.com/opencollective/opencollective/issues/8977",
+      "area": "Reliability & monitoring",
+      "summary": "Our services report their **errors** to our monitoring, with enough context to fix them quickly.",
+      "points": [
+        "REST service connected",
+        "Clearer API error reports, without noise from cancelled requests"
+      ],
+      "upNext": "Connect the images service",
+      "subIssues": {
+        "done": 3,
+        "total": 4
+      },
+      "prs": 4,
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Upgrade all services to Node.js 26",
+      "url": "https://github.com/opencollective/opencollective/issues/9067",
+      "area": "Platform maintenance",
+      "prs": 4,
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Semi-automated dependency updates",
+      "url": "https://github.com/opencollective/opencollective/issues/8985",
+      "area": "Platform maintenance",
+      "start": "2026-08-10",
+      "people": [
+        "znarf"
+      ]
+    }
+  ],
+  "ongoing": [
+    {
+      "title": "Review security tickets",
+      "url": "https://github.com/opencollective/opencollective/issues/8994",
+      "area": "Security",
+      "summary": "Triaged **149 security reports** sent to our security email. The **bug bounty** was paused early in the month, then put on hold. Details stay private.",
+      "figures": [
+        {
+          "label": "Reports triaged from the security email",
+          "value": 149
+        },
+        {
+          "label": "Reports documented",
+          "value": 44
+        },
+        {
+          "label": "Fixed and deployed",
+          "value": 23
+        },
+        {
+          "label": "Closed as not a vulnerability or duplicate",
+          "value": 30
+        }
+      ],
+      "breakdowns": [
+        {
+          "title": "Reports documented, by source",
+          "entries": [
+            {
+              "label": "Internal review",
+              "value": 42
+            },
+            {
+              "label": "Security email",
+              "value": 2
+            },
+            {
+              "label": "Bug bounty",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "title": "Fixes, by area",
+          "entries": [
+            {
+              "label": "Permissions",
+              "value": 8
+            },
+            {
+              "label": "Payments & ledger",
+              "value": 5
+            },
+            {
+              "label": "Sign-in & 2FA",
+              "value": 4
+            },
+            {
+              "label": "Private data exposure",
+              "value": 4
+            },
+            {
+              "label": "OAuth & API tokens",
+              "value": 1
+            },
+            {
+              "label": "PDF receipts",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Performance improvements",
+      "url": "https://github.com/opencollective/opencollective/issues/9102",
+      "area": "Reliability & monitoring",
+      "summary": "Pages that were **slow or timing out** on large hosts load quickly again.",
+      "prs": 17,
+      "people": [
+        "Betree"
+      ],
+      "done": [
+        {
+          "title": "Incoming contributions of large hosts load without timing out",
+          "url": "https://github.com/opencollective/opencollective/issues/9103"
+        },
+        {
+          "title": "Searches on incoming contributions and host transactions no longer time out",
+          "url": "https://github.com/opencollective/opencollective/issues/9104"
+        },
+        {
+          "title": "People page loads account details on large hosts",
+          "url": "https://github.com/opencollective/opencollective/issues/9105"
+        },
+        {
+          "title": "Faster dashboard searches and transaction lookups",
+          "url": "https://github.com/opencollective/opencollective/issues/9220"
+        },
+        {
+          "title": "Filtering contributions by charge date is fast",
+          "url": "https://github.com/opencollective/opencollective/issues/9156"
+        },
+        {
+          "title": "Hourly community summary refresh much faster",
+          "url": "https://github.com/opencollective/opencollective/issues/9158"
+        },
+        {
+          "title": "Virtual card features load faster",
+          "url": "https://github.com/opencollective/opencollective/issues/6091"
+        },
+        {
+          "title": "Lower memory use on permalinks",
+          "url": "https://github.com/opencollective/opencollective/issues/8785"
+        }
+      ]
+    },
+    {
+      "title": "Deprecate/remove features",
+      "url": "https://github.com/opencollective/opencollective/issues/8987",
+      "area": "Technical debt",
+      "summary": "Unused features retired, keeping the platform **simpler and safer to change**.",
+      "prs": 7,
+      "people": [
+        "Betree"
+      ],
+      "done": [
+        {
+          "title": "OpenSearch removed: every search now runs on our main database",
+          "links": [
+            "https://github.com/opencollective/opencollective-api/pull/12544",
+            "https://github.com/opencollective/opencollective-frontend/pull/12694"
+          ]
+        },
+        {
+          "title": "AliPay removed from the supported Stripe payment methods",
+          "links": [
+            "https://github.com/opencollective/opencollective-api/pull/12700",
+            "https://github.com/opencollective/opencollective-frontend/pull/12772"
+          ]
+        },
+        {
+          "title": "Unused Payment Intents prototype removed",
+          "links": [
+            "https://github.com/opencollective/opencollective-api/pull/12545",
+            "https://github.com/opencollective/opencollective-api/pull/12546",
+            "https://github.com/opencollective/opencollective-frontend/pull/12695"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Servers and dependencies up to date",
+      "url": "https://github.com/opencollective/opencollective/issues/8984",
+      "area": "Platform maintenance",
+      "summary": "Keeping servers, runtimes and dependencies current.",
+      "prs": 4,
+      "people": [
+        "Betree",
+        "znarf"
+      ],
+      "done": [
+        {
+          "title": "Bank sync (Plaid) upgraded to its latest version",
+          "url": "https://github.com/opencollective/opencollective-api/pull/12626"
+        },
+        {
+          "title": "Traffic monitoring (Hyperwatch) updated",
+          "url": "https://github.com/opencollective/opencollective-frontend/pull/12793"
+        },
+        {
+          "title": "Faster CI runners for the API",
+          "url": "https://github.com/opencollective/opencollective-api/pull/12159"
+        },
+        {
+          "title": "Unmaintained history-tracking library brought into our code",
+          "url": "https://github.com/opencollective/opencollective-api/pull/12412"
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "title": "Modernize Next.js Usage",
+      "url": "https://github.com/opencollective/opencollective/issues/9199",
+      "area": "Technical debt",
+      "summary": "Bring the website onto **modern Next.js** patterns for faster pages and simpler code.",
+      "subIssues": {
+        "done": 0,
+        "total": 17
+      }
+    },
+    {
+      "title": "Evaluate & tweak postgres seach for limited beta",
+      "url": "https://github.com/opencollective/opencollective/issues/9053",
+      "area": "Improvements",
+      "start": "2026-11-05",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Internationalization improvements",
+      "url": "https://github.com/opencollective/opencollective/issues/9026",
+      "area": "Improvements",
+      "summary": "Remember each user's **language**, send **emails** in it, and translate every page consistently.",
+      "points": [
+        "French translation style guide, and French translations reviewed against it"
+      ],
+      "start": "2026-09-11",
+      "subIssues": {
+        "done": 3,
+        "total": 8
+      },
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Isolated environments for agent work",
+      "url": "https://github.com/opencollective/opencollective/issues/8997",
+      "area": "Developer experience",
+      "start": "2026-10-05",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "PCI DSS 4.0 requirements assessed with the payment processors",
+      "url": "https://github.com/opencollective/opencollective/issues/8991",
+      "area": "Compliance",
+      "people": [
+        "Betree"
+      ]
+    }
+  ],
+  "misc": [
+    {
+      "title": "Payees are no longer blocked by extra spaces or a partial name in the bank account holder name",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12751",
+      "kind": "fix",
+      "topic": "Expenses & payouts",
+      "people": [
+        "kewitz"
+      ]
+    },
+    {
+      "title": "Contributors see a tier change waiting for its next payment",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12672",
+      "kind": "improvement",
+      "topic": "Contributions",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Hosts can set a $0 threshold for requiring contributor legal name and address",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12775",
+      "kind": "fix",
+      "topic": "Contributions",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Contributions with an unavailable payment method show \"Unknown\" instead of \"Manual Bank Transfer\"",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12776",
+      "kind": "fix",
+      "topic": "Contributions",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Profiles created at sign-up get a slug based on their name, not \"incognito\"",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12569",
+      "kind": "fix",
+      "topic": "Accounts",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Sorting and filtering accounts by balance compares balances across currencies",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12572",
+      "kind": "fix",
+      "topic": "Accounts",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Collective pages sort updates by publication date",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12637",
+      "kind": "fix",
+      "topic": "Accounts",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Collective pages show Fund totals before fees",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12638",
+      "kind": "fix",
+      "topic": "Accounts",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Linked hosts can be billed together on one platform subscription",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12439",
+      "kind": "improvement",
+      "topic": "Hosting",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Clearer plan selection on the pricing page",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12663",
+      "kind": "improvement",
+      "topic": "Hosting",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Large platform settlements and bills no longer default to Stripe",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12487",
+      "kind": "fix",
+      "topic": "Hosting",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Grants are offered only to accounts that can receive them",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12456",
+      "kind": "fix",
+      "topic": "Hosting",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "No host fees on events and projects owned by the host itself",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12529",
+      "kind": "fix",
+      "topic": "Hosting",
+      "people": [
+        "kewitz"
+      ]
+    },
+    {
+      "title": "\"View Profile\" on the People page no longer links to a broken page while the account loads",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12683",
+      "kind": "fix",
+      "topic": "Dashboard & search",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Dashboard settings sections no longer stay stuck on their loader",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12768",
+      "kind": "fix",
+      "topic": "Dashboard & search",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "OAuth apps and personal tokens shown as lists in the developer settings",
+      "url": "https://github.com/opencollective/opencollective-frontend/pull/12499",
+      "kind": "improvement",
+      "topic": "Dashboard & search",
+      "people": [
+        "znarf"
+      ]
+    },
+    {
+      "title": "Tax form PDFs no longer fail on unusual or missing taxpayer details",
+      "url": "https://github.com/opencollective/opencollective-pdf/pull/1343",
+      "kind": "fix",
+      "topic": "Tax forms & receipts",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Receipts no longer fail on unusual invoice template content",
+      "url": "https://github.com/opencollective/opencollective-pdf/pull/1345",
+      "kind": "fix",
+      "topic": "Tax forms & receipts",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Receipts show the effective date next to the ledger date",
+      "url": "https://github.com/opencollective/opencollective-pdf/pull/1363",
+      "kind": "improvement",
+      "topic": "Tax forms & receipts",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "GitHub connections with an expired token return a clear error",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12434",
+      "kind": "fix",
+      "topic": "API, integrations & emails",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Fixed crashes on tiers of deleted collectives and on hosted account summaries",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12620",
+      "kind": "fix",
+      "topic": "API, integrations & emails",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Expense invitation emails name the paying collective first",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12612",
+      "kind": "fix",
+      "topic": "API, integrations & emails",
+      "people": [
+        "Betree"
+      ]
+    },
+    {
+      "title": "Members CSV export returns its header row when there are no members",
+      "url": "https://github.com/opencollective/opencollective-rest/pull/805",
+      "kind": "fix",
+      "topic": "API, integrations & emails",
+      "people": [
+        "RaphaelFakhri"
+      ]
+    },
+    {
+      "title": "API clients can cap the total of a contributions list",
+      "url": "https://github.com/opencollective/opencollective-api/pull/12502",
+      "kind": "improvement",
+      "topic": "API, integrations & emails",
+      "people": [
+        "Betree"
+      ]
+    }
+  ]
+}

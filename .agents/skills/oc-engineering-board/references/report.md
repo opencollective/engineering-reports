@@ -53,7 +53,7 @@ Security fixes never get a descriptive line. Mention them in the summary of the 
 
 Read the board (`SKILL.md`, "Read the board") and each item's issue fields. Use parent cards (items without a parent issue) as report items; sub-issues feed their parent's counts and summary.
 
-- **Shipped**: `Done` cards whose Target date (or `closedAt` when unset) falls in the period.
+- **Shipped**: `Done` cards whose Target date (or `closedAt` when unset) falls in the period. A card that records a single small bug fix (one bug, one or two PRs) is not a shipped item: list it in `misc` instead (with its PR as `url`), when `scope.offBoard` is true.
 - **In progress** (only with `scope.inProgress`): `In progress` cards.
 - **Ongoing**: `Ongoing` cards (continuous work such as security report handling or keeping servers and dependencies up to date) that had activity in the period. Their sub-issues and PR lists span years, so overall progress means nothing: collect only the sub-issues closed and the PRs merged **during the period**, and report those as the item's `done` list. For the security card, never list titles, links or anything that identifies a vulnerability. Read `opencollective/opencollective-security` instead (search issues updated in the period) and report only aggregates as `figures` and `breakdowns`:
   - `figures`: first, the operator's count of reports triaged from the security email ("Reports triaged from the security email"), also stated in the card's summary; then reports documented in the period (labelled "Reports documented"), fixed and deployed (see below), and closed as not a vulnerability or duplicate.
